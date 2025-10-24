@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:expense_tracker_fa2025/models/expense.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -7,6 +7,7 @@ final formatter = DateFormat.yMd();
 class NewExpense extends StatefulWidget{
   const NewExpense({super.key});
 
+@override
   State<NewExpense> createState() {
     return _NewExpenseState();
   }
@@ -15,6 +16,8 @@ class NewExpense extends StatefulWidget{
 class _NewExpenseState extends State<NewExpense>{
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
+  DateTime? _selectedDate;
+  
   @override
   void dispose(){
     _titleController.dispose();
@@ -83,9 +86,10 @@ void _presentDatePicker() async {
           ),
           Row(
             children: [
-             DropdownButton(
+             DropdownButton<Category>(
                 items: Category.values.map(
-                  (category) => DropDownMenuItem(
+                  (category) => DropdownMenuItem(
+                    value: category,
                     child: Text(category.name.toString(),),),
                   ).toList(),
                 onChanged: (value){},
