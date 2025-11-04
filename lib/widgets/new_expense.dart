@@ -4,8 +4,9 @@ import 'package:intl/intl.dart';
 
 final formatter = DateFormat.yMd();
 
-class NewExpense extends StatefulWidget{
-  const NewExpense({super.key});
+class NewExpense extends StatefulWidget {
+  const NewExpense({super.key, required this.onAddExpense});
+  final void Function(Expense expense) onAddExpense;
 
 @override
   State<NewExpense> createState() {
@@ -17,12 +18,50 @@ class _NewExpenseState extends State<NewExpense>{
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
   DateTime? _selectedDate;
+  Category _selectCategory = Category.leisure;
   
   @override
   void dispose(){
     _titleController.dispose();
     _amountController.dispose();
     super.dispose();
+  }
+
+void _submitExpenseData() {
+    final enteredAmount = double.tryParse(_amountController.text);
+    final amountIsInvalid = enteredAmount == null || enteredAmount <= 0;
+    if (_titleController.text.trim().isEmpty ||
+        amountIsInvalid ||
+        _selectedDate == null) //run when an error happsns
+    {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text("Invalid Input!"),
+          content: const Text(
+            "Please make sure to have a valid Title, Date, and Amount!",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+              },
+              child: const Text("Okay!"),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    widget.onAddExpense(
+      Expense(
+        title: _titleController.text,
+        amount: enteredAmount,
+        date: _selectedDate!,
+        category: _selectCategory,
+      ),
+    );
+    Navigator.pop(context);
   }
 
 void _presentDatePicker() async {
@@ -86,14 +125,25 @@ void _presentDatePicker() async {
           ),
           Row(
             children: [
-             DropdownButton<Category>(
+             DropdownButton(
+              value: _selectCategory,
                 items: Category.values.map(
                   (category) => DropdownMenuItem(
                     value: category,
-                    child: Text(category.name.toString(),),),
+                    child: Text(category.name.toUpperCase(),),),
                   ).toList(),
-                onChanged: (value){},
-              ),
+                onChanged: (value){
+                  if (value == null)
+                  {
+                    return;
+                  }
+                  setState(() {
+                    _selectCategory = value;
+                    print(_selectCategory);
+                  }
+                );
+              },
+             ),
               Spacer(),
             ElevatedButton(
             onPressed: (){
@@ -102,10 +152,7 @@ void _presentDatePicker() async {
             child: Text("Cancel"),
             ),
             ElevatedButton(
-              onPressed: (){
-               print(_titleController.text);
-               print(_amountController.text);
-            }, 
+              onPressed: _submitExpenseData, 
             child: Text('save exprese'),
             ),
           ],

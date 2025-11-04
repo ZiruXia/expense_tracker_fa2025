@@ -1,8 +1,8 @@
 import 'package:expense_tracker_fa2025/models/expense.dart';
 import 'package:flutter/material.dart';
 
-class ExpensesItem extends StatelessWidget {
-  const ExpensesItem({super.key, required this.expense});
+class ExpenseItem extends StatelessWidget {
+  const ExpenseItem({super.key, required this.expense});
   final Expense expense;
 
   @override
