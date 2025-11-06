@@ -1,6 +1,7 @@
+import 'package:expense_tracker_fa2025/widgets/chart/chart.dart';
 import 'package:expense_tracker_fa2025/widgets/expenses_list/expenses_list.dart';
 import 'package:expense_tracker_fa2025/models/expense.dart';
-import 'package:expense_tracker_fa2025/widgets/new_expense.dart'se.dart';
+import 'package:expense_tracker_fa2025/widgets/new_expense.dart';
 import 'package:flutter/material.dart';
 
 class Expenses extends StatefulWidget{
@@ -19,18 +20,15 @@ class _ExpensesState extends State<Expenses>{
       context: context, 
       builder: (ctx) => NewExpense(onAddExpense: _addExpense,),
       );
-      
   }
 
-  void _addExpense(Expense expense)
-  {
+  void _addExpense(Expense expense){
     setState(() {
       _registeredExpenses.add(expense);
     });
   }
 
- void _removeExpense(Expense expense)
-  {
+ _removeExpense(Expense expense){
     int expenseIndex = _registeredExpenses.indexOf(expense);
     setState((){
       _registeredExpenses.remove(expense);
@@ -69,7 +67,15 @@ class _ExpensesState extends State<Expenses>{
   ];
   
   @override
-  Widget build(BuildContext context) {
+ Widget build(BuildContext context) {
+    Widget mainContent = const Center(child: Text("Click the + button to add an Expense!"));
+
+    if(_registeredExpenses.isNotEmpty){
+      mainContent = ExpensesList(
+        expenses: _registeredExpenses,
+        onRemoveExpense: _removeExpense,
+        );
+    }
     return Scaffold(
       appBar: AppBar(
         title: const Text('Expense Tracker'),
@@ -82,13 +88,8 @@ class _ExpensesState extends State<Expenses>{
       ),
       body: Column(
         children: [
-          Text("Chart"), 
-         Expanded(
-          child: ExpensesList(
-            expenses: _registeredExpenses, 
-            onRemoveExpense: _removeExpense,
-            ),
-         ),
+         Chart(expenses: _registeredExpenses),
+            Expanded(child: mainContent),
         ],
         ),
     );

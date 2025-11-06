@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-class ChartBar extends StatelessWidget{
-  const ChartBar({super.key});
+class ChartBar extends StatelessWidget {
+  const ChartBar({super.key, required this.fill, required bool contextfill});
 
   final double fill;
   Widget build(BuildContext context){
-
     final isDarkMode = 
       MediaQuery.of(context).platformBrightness == Brightness.dark;
     return Expanded(
