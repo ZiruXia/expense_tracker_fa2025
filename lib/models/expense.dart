@@ -1,4 +1,3 @@
-import 'package:expense_tracker_fa2025/expense_item.dart';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 import 'package:intl/intl.dart';
